@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 from trytond.model import ModelSQL, ModelView, fields, ModelSingleton
 from trytond.pool import Pool, PoolMeta
 import trytond.protocols.dispatcher
-from trytond.transaction import Transaction
+from trytond.transaction import Transaction, check_access
 import trytond.config as config
 from trytond.cache import Cache
 from trytond.sendmail import sendmail
@@ -158,6 +158,24 @@ class ConfigurationModel(ModelSQL, ModelView):
         res = super(ConfigurationModel, cls).delete(records)
         LogConfiguration._rules_cache.clear()
         return res
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.model:
+            parts.append(self.model.rec_name)
+        if self.operation:
+            field = type(self).operation
+            parts.append(field.translated().__get__(self, type(self)))
+        FieldAccess = Pool().get('ir.model.field.access')
+        with check_access():
+            if FieldAccess.check(
+                    self.__name__, ['number'], raise_exception=False):
+                parts.append(str(self.number))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('model.rec_name', *clause[1:])]
 
 original_dispatch = trytond.protocols.dispatcher._dispatch
 
