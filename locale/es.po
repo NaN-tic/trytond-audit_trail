@@ -197,3 +197,19 @@ msgstr "Evento de sesión"
 msgctxt "view:ir.session.event:"
 msgid "Session Events"
 msgstr "Eventos de sesión"
+
+msgctxt "model:audit_trail.log,string:"
+msgid "Audit Trail Log"
+msgstr "Registro"
+
+msgctxt "model:audit_trail.log.configuration,string:"
+msgid "Audit Trail Log Configuration"
+msgstr "Configuración de registro"
+
+msgctxt "model:audit_trail.log.configuration.model,string:"
+msgid "Audit Trail Log Configuration Model"
+msgstr "Modelo de configuración de registro"
+
+msgctxt "model:ir.session.event,string:"
+msgid "Session Event"
+msgstr "Evento de sesión"
